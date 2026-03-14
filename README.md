@@ -1,39 +1,51 @@
 # User Registration & Management System
 
-Full-stack CRUD application built with Symfony 7 (PHP 8.2) and React 18 (TypeScript).
+Full-stack CRUD application built with Symfony 7 (PHP 8.2) and React 18 (TypeScript), running entirely in Docker.
 
-## Setup
+## Quick Start
 
 Prerequisites: Docker Desktop installed and running.
 
 ```bash
-# Start both services
-docker compose up
-
-# Backend: http://localhost:8000
-# Frontend: http://localhost:5173
+git clone <repo-url> && cd <repo-name>
+docker compose up -d
 ```
 
-The backend uses PostgreSQL via a Docker container. The database is created automatically by Docker Compose.
+That's it. Docker handles everything: Postgres, Composer dependencies, DB schema creation, cache warmup, and the frontend dev server.
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:8000
 
 ## Running Tests
 
 ```bash
-# Backend (207 tests, unit + property-based)
-# First run only: create the test database
+# Create the test database (first time only)
 docker compose exec db psql -U app -c "CREATE DATABASE app_test;"
 
-docker compose run --rm -e APP_ENV=test backend php vendor/bin/phpunit
+# Backend tests (207 tests)
+docker compose run --rm -e APP_ENV=test backend sh -c "composer install --quiet 2>/dev/null; php vendor/bin/phpunit"
 
-# Frontend (17 tests, unit + property-based with fast-check)
+# Frontend tests (17 tests)
 docker compose run --rm frontend npm test
 ```
 
-## Tech Stack
+## Environment Configuration
 
-- **Backend:** Symfony 7, PHP 8.2, Doctrine ORM, PostgreSQL 16
-- **Frontend:** React 18, TypeScript, Vite, AG Grid, Axios
-- **Testing:** PHPUnit (property-based via data providers), Vitest + fast-check
+All URLs and credentials are configurable via the root `.env` file. Defaults work out of the box.
+
+| Variable                | Default           | Description            |
+| ----------------------- | ----------------- | ---------------------- |
+| `DB_NAME`               | app               | Postgres database name |
+| `DB_USER`               | app               | Postgres username      |
+| `DB_PASSWORD`           | app               | Postgres password      |
+| `DB_PORT`               | 5432              | Postgres host port     |
+| `BACKEND_PORT`          | 8000              | Backend host port      |
+| `FRONTEND_PORT`         | 5173              | Frontend host port     |
+| `APP_ENV`               | prod              | Symfony environment    |
+| `APP_SECRET`            | changeme...       | Symfony secret         |
+| `CORS_ALLOW_ORIGIN`     | localhost regex   | Allowed CORS origins   |
+| `VITE_API_BASE_URL`     | /                 | Axios base URL         |
+| `VITE_API_PROXY_TARGET` | http://backend:80 | Vite dev proxy target  |
 
 ## API Endpoints
 
@@ -45,19 +57,24 @@ docker compose run --rm frontend npm test
 | PUT    | /api/users/{id} | Update user            |
 | DELETE | /api/users/{id} | Delete user            |
 
+## Tech Stack
+
+- Symfony 7, PHP 8.2, Doctrine ORM, PostgreSQL 16
+- React 18, TypeScript, Vite, AG Grid, Axios
+- Apache with opcache (prod mode) for fast API responses
+- PHPUnit with property-based data providers, Vitest + fast-check
+
 ## Assumptions
 
-- CORS is configured for localhost:5173 (Vite dev server)
 - No authentication/authorization required for the API
 - AG Grid Community edition (no enterprise license needed)
 - Property-based tests use 20 iterations per property for fast CI runs
+- CORS is configured via env variable, defaults to localhost
 
 ## What I'd Improve Given More Time
 
 - Add authentication (Symfony Security + JWT)
-- Add API pagination controls to the frontend (configurable page size)
-- Add search/filter functionality on the user table
+- Add configurable page size and search/filter on the user table
 - Add E2E tests with Playwright
 - Add request rate limiting and input sanitization middleware
-- Move inline styles in React components to CSS modules
 - Add OpenAPI/Swagger documentation for the API

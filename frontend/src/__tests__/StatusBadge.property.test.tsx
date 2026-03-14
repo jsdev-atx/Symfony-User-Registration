@@ -14,18 +14,18 @@ describe("Status badge color mapping", () => {
     { color: string; backgroundColor: string; label: string }
   > = {
     [UserStatus.Active]: {
-      color: "rgb(22, 101, 52)",
-      backgroundColor: "rgb(220, 252, 231)",
+      color: "rgb(6, 95, 70)",
+      backgroundColor: "rgb(209, 250, 229)",
       label: "Active",
     },
     [UserStatus.Pending]: {
-      color: "rgb(133, 77, 14)",
-      backgroundColor: "rgb(254, 249, 195)",
+      color: "rgb(124, 94, 16)",
+      backgroundColor: "rgb(254, 243, 199)",
       label: "Pending",
     },
     [UserStatus.Inactive]: {
-      color: "rgb(153, 27, 27)",
-      backgroundColor: "rgb(254, 226, 226)",
+      color: "rgb(159, 18, 57)",
+      backgroundColor: "rgb(255, 228, 230)",
       label: "Inactive",
     },
   };

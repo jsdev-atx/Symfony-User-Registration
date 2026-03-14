@@ -10,18 +10,18 @@ const statusConfig: Record<
 > = {
   [UserStatus.Active]: {
     label: "Active",
-    color: "#166534",
-    backgroundColor: "#dcfce7",
+    color: "#065f46",
+    backgroundColor: "#d1fae5",
   },
   [UserStatus.Pending]: {
     label: "Pending",
-    color: "#854d0e",
-    backgroundColor: "#fef9c3",
+    color: "#7c5e10",
+    backgroundColor: "#fef3c7",
   },
   [UserStatus.Inactive]: {
     label: "Inactive",
-    color: "#991b1b",
-    backgroundColor: "#fee2e2",
+    color: "#9f1239",
+    backgroundColor: "#ffe4e6",
   },
 };
 

@@ -91,23 +91,23 @@ function App() {
           className='btn-primary'
           onClick={handleAddUser}
         >
-          Add User
+          + Add User
         </button>
       </header>
 
-      {notification && (
-        <div className={`notification notification-${notification.type}`}>
-          {notification.message}
-        </div>
-      )}
-
-      {fetchError && (
-        <div className='notification notification-error'>
-          {fetchError.message || "Failed to load users"}
-        </div>
-      )}
-
       <main className='app-main'>
+        {notification && (
+          <div className={`notification notification-${notification.type}`}>
+            {notification.message}
+          </div>
+        )}
+
+        {fetchError && (
+          <div className='notification notification-error'>
+            {fetchError.message || "Failed to load users"}
+          </div>
+        )}
+
         <UserTable
           users={users}
           meta={meta}
