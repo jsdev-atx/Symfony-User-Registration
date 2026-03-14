@@ -1,0 +1,23 @@
+FROM php:8.2-apache
+
+RUN apt-get update && apt-get install -y \
+    git unzip libzip-dev libpq-dev \
+    && docker-php-ext-install zip pdo pdo_pgsql opcache \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN echo "opcache.enable=1\n\
+opcache.memory_consumption=128\n\
+opcache.max_accelerated_files=10000\n\
+opcache.validate_timestamps=0\n\
+opcache.interned_strings_buffer=16" > /usr/local/etc/php/conf.d/opcache.ini
+
+ENV APACHE_DOCUMENT_ROOT=/app/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
+    && echo '<Directory /app/public>\n    AllowOverride All\n    Require all granted\n    FallbackResource /index.php\n</Directory>' > /etc/apache2/conf-available/symfony.conf \
+    && a2enconf symfony
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
